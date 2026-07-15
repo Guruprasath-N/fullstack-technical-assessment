@@ -12,13 +12,10 @@ const instance = axios.create({
 
 instance.interceptors.request.use(function (config) {
   const token = localStorage.getItem("accessToken");
-  return {
-    ...config,
-    headers: {
-      "Access-Control-Allow-Origin": "*",
-      Authorization: `Bearer ${token}`,
-    },
-  };
+  if (token) {
+    config.headers["Authorization"] = `Bearer ${token}`;
+  }
+  return config;
 });
 const responseBody = (response) => response.data;
 

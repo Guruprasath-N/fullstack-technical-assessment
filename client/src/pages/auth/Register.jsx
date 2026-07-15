@@ -20,6 +20,13 @@ const Register = () => {
 
   const onFinish = async (e) => {
     e.preventDefault();
+    if (password !== confirmPassword) {
+      showToast({
+        message: "Passwords do not match",
+        type: "error",
+      });
+      return;
+    }
     setLoading(true);
     try {
       const res = await RegisterUser({ name, email, password });

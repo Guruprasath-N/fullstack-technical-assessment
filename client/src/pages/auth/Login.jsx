@@ -29,13 +29,19 @@ const Login = () => {
           res.data.name === "admin" ? "admin" : "user",
         );
         localStorage.setItem("userName", res.data.name);
-        showToast(res?.message || "Something went wrong", res.status);
+        showToast({
+          message: res?.message || "Something went wrong",
+          type: "success",
+        });
         setTimeout(() => {
           navigate("/actors");
         }, 1000);
       }
     } catch (err) {
-      showToast(err.response?.data?.message || "Something went wrong", "error");
+      showToast({
+        message: err.response?.data?.message || "Something went wrong",
+        type: "error",
+      });
     } finally {
       setLoading(false);
     }

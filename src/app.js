@@ -12,7 +12,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://localhast:5173",
+    origin: "http://localhost:5173",
     credentials: true,
   }),
 );
@@ -25,5 +25,10 @@ app.use("/api/auth", authRoutes);
 app.use("/api/actors", actorRoutes);
 app.use("/api/producers", producerRoutes);
 app.use("/api/movies", movieRoutes);
+
+// Default Route
+app.get("/", (req, res) => {
+  res.send("Backend Server is Running");
+});
 
 module.exports = app;
